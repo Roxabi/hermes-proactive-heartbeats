@@ -9,6 +9,9 @@ pre-commit:
 
 pre-push:
   parallel: false
-  commands:
-    test:
-      run: python3 -m unittest discover -s tests -v
+  # Lefthook skips pre-push commands when HEAD has no diff against origin/main.
+  scripts:
+    "test.sh":
+      runner: bash
+      args: "--"
+      priority: 1
